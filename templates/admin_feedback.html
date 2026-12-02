@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}Admin Feedback | SheLearn{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-10 max-w-6xl">
+
+    <!-- ===== PAGE TITLE ===== -->
+    <h2 class="text-3xl font-bold mb-2 text-center text-gray-800 dark:text-white">
+        Feedback & Earnings Overview
+    </h2>
+
+    <p class="text-center text-gray-400 mb-8">
+        Track user outcomes, income generation, and real-world skill impact
+    </p>
+
+    <!-- ===== ADMIN PERFORMANCE SUMMARY ===== -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+
+        <div class="bg-gray-800 p-5 rounded-xl text-center shadow">
+            <p class="text-sm text-gray-400">Total Income</p>
+            <p class="text-2xl font-bold text-green-400 mt-1">
+                ₹{{ total_income }}
+            </p>
+        </div>
+
+        <div class="bg-gray-800 p-5 rounded-xl text-center shadow">
+            <p class="text-sm text-gray-400">Items Sold</p>
+            <p class="text-2xl font-bold text-indigo-400 mt-1">
+                {{ total_items }}
+            </p>
+        </div>
+
+        <div class="bg-gray-800 p-5 rounded-xl text-center shadow">
+            <p class="text-sm text-gray-400">Avg Rating</p>
+            <p class="text-2xl font-bold text-yellow-400 mt-1">
+                {{ avg_rating }} ⭐
+            </p>
+        </div>
+
+        <div class="bg-gray-800 p-5 rounded-xl text-center shadow">
+            <p class="text-sm text-gray-400">Top Event</p>
+            <p class="text-2xl font-bold text-pink-400 mt-1">
+                {{ top_event }}
+            </p>
+        </div>
+
+    </div>
+
+    <!-- ===== FEEDBACK TABLE ===== -->
+    <div class="overflow-x-auto rounded-xl shadow-lg border border-gray-700">
+        <table class="w-full text-sm text-gray-200">
+
+            <!-- Header -->
+            <thead class="bg-gray-800 text-gray-300 uppercase text-xs tracking-wider">
+                <tr>
+                    <th class="p-3">User</th>
+                    <th class="p-3">Skill</th>
+                    <th class="p-3">Event</th>
+                    <th class="p-3">Items Sold</th>
+                    <th class="p-3">Price</th>
+                    <th class="p-3">Rating</th>
+                    <th class="p-3">Total Income</th>
+                    <th class="p-3">Description</th>
+                </tr>
+            </thead>
+
+            <!-- Body -->
+            <tbody class="divide-y divide-gray-700">
+
+                {% if feedbacks|length == 0 %}
+                <tr>
+                    <td colspan="8" class="text-center p-6 text-gray-400">
+                        No feedback submitted yet
+                    </td>
+                </tr>
+                {% endif %}
+
+                {% for f in feedbacks %}
+                <tr class="hover:bg-gray-800/60 transition duration-200 align-top">
+
+                    <!-- USER -->
+                    <td class="p-3 text-center text-indigo-400 font-semibold">
+                        {{ f.name }}
+                    </td>
+
+                    <td class="p-3 text-center">{{ f.skill }}</td>
+                    <td class="p-3 text-center">{{ f.event }}</td>
+                    <td class="p-3 text-center">{{ f.items_sold }}</td>
+                    <td class="p-3 text-center">₹{{ f.price }}</td>
+
+                    <td class="p-3 text-center text-yellow-400 font-semibold">
+                        {{ f.rating }} ⭐
+                    </td>
+
+                    <td class="p-3 text-center font-bold text-green-400">
+                        ₹{{ f.total_income }}
+                    </td>
+
+                    <!-- Description -->
+                    <td class="p-3 text-left text-gray-300">
+                        {% if f.experience and f.experience|length > 120 %}
+                            <span id="short-{{ loop.index }}">
+                                {{ f.experience[:120] }}...
+                            </span>
+
+                            <span id="full-{{ loop.index }}" class="hidden">
+                                {{ f.experience }}
+                            </span>
+
+                            <button
+                                onclick="toggleText({{ loop.index }})"
+                                class="text-blue-400 text-xs ml-1 hover:underline">
+                                Read more
+                            </button>
+                        {% else %}
+                            {{ f.experience }}
+                        {% endif %}
+                    </td>
+
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- ===== TOGGLE SCRIPT ===== -->
+<script>
+function toggleText(id) {
+    const shortText = document.getElementById("short-" + id);
+    const fullText = document.getElementById("full-" + id);
+    const button = event.target;
+
+    if (fullText.classList.contains("hidden")) {
+        shortText.classList.add("hidden");
+        fullText.classList.remove("hidden");
+        button.innerText = "Read less";
+    } else {
+        shortText.classList.remove("hidden");
+        fullText.classList.add("hidden");
+        button.innerText = "Read more";
+    }
+}
+</script>
+
+{% endblock %}

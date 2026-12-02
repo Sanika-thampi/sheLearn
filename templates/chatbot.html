@@ -1,0 +1,360 @@
+{% extends "base.html" %}
+{% block title %}AI Chatbot | SheLearn{% endblock %}
+
+{% block content %}
+
+<div class="max-w-4xl mx-auto">
+  <div class="glass-card rounded-2xl shadow-xl border border-slate-700 p-6">
+
+    <h2 class="text-2xl font-bold text-white mb-4">
+      🤖 AI പഠന സഹായം / AI Learning Assistant
+    </h2>
+
+    <!-- CHAT BOX -->
+    <div id="chatBox"
+         class="h-[450px] overflow-y-auto bg-slate-900 rounded-xl p-5 space-y-4 border border-slate-700 flex flex-col">
+
+      <div class="chat-row">
+        <div class="avatar">🤖</div>
+        <div class="bot-message">
+          നമസ്കാരം! നിങ്ങൾക്ക് എന്ത് സഹായം വേണം? / Hello! How can I assist you?
+        </div>
+      </div>
+
+    </div>
+
+    <!-- INPUT -->
+    <div class="flex gap-3 mt-4 items-center">
+
+      <select id="languageSelect"
+              class="bg-slate-800 text-white border border-slate-600 rounded-xl px-3 py-2">
+        <option value="ml" selected>മലയാളം</option>
+        <option value="en" >English</option>
+      </select>
+
+      <input id="userInput"
+             type="text"
+             placeholder="Type your question..."
+             class="flex-1 bg-slate-800 text-white border border-slate-600 rounded-xl px-4 py-3">
+
+      <button onclick="startVoiceInput()"
+              class="bg-emerald-500 text-white px-4 rounded-xl">🎤</button>
+
+      <button onclick="toggleVoice()" id="voiceBtn"
+              class="bg-pink-600 text-white px-4 rounded-xl">🔊 ON</button>
+
+      <button onclick="sendMessage()"
+              class="bg-indigo-600 text-white px-6 rounded-xl">Send</button>
+
+    </div>
+
+  </div>
+</div>
+
+<style>
+.user-message{
+  background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  color:white;padding:10px;border-radius:12px;max-width:75%;
+}
+.bot-message{
+  background:#1e293b;color:#e2e8f0;padding:10px;border-radius:12px;max-width:75%;
+}
+.video-box{margin-top:8px;}
+
+/* NEW: Chat row + avatar */
+.chat-row{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+}
+.chat-row.user{
+  justify-content:flex-end;
+}
+.avatar{
+  width:30px;
+  height:30px;
+  background:#334155;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:14px;
+}
+
+/* NEW: typing animation */
+.typing{
+  font-size:14px;
+  opacity:0.7;
+  animation: blink 1s infinite;
+}
+@keyframes blink{
+  0%{opacity:0.3}
+  50%{opacity:1}
+  100%{opacity:0.3}
+}
+</style>
+
+<script>
+
+// ================= VOICE SETTINGS =================
+let voiceEnabled = true
+let currentAudio = null
+
+// 🔥 NEW (for resume)
+let lastSpokenText = ""
+let lastSpokenLang = "en"
+
+function toggleVoice(){
+
+  voiceEnabled = !voiceEnabled
+  const btn = document.getElementById("voiceBtn")
+
+  btn.innerText = voiceEnabled ? "🔊 Voice ON" : "🔇 Voice OFF"
+
+  if(!voiceEnabled){
+
+    // 🔇 STOP EVERYTHING
+    window.speechSynthesis.cancel()
+
+    if(currentAudio){
+      currentAudio.pause()
+      currentAudio.currentTime = 0
+    }
+
+  } else {
+
+    // 🔊 RESUME LAST MESSAGE
+    if(lastSpokenText){
+      speak(lastSpokenText, lastSpokenLang)
+    }
+  }
+}
+
+// ================= GOOGLE MALAYALAM VOICE =================
+function speakMalayalam(text){
+
+  if(!voiceEnabled) return
+
+  // stop previous
+  if(currentAudio){
+    currentAudio.pause()
+  }
+
+  const url = "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ml&q=" 
+              + encodeURIComponent(text)
+
+  currentAudio = new Audio(url)
+  currentAudio.play()
+}
+
+// ================= ENGLISH VOICE =================
+function speakEnglish(text){
+
+  if(!voiceEnabled) return
+
+  window.speechSynthesis.cancel()
+
+  const speech = new SpeechSynthesisUtterance(text)
+  speech.lang = "en-US"
+  speech.rate = 1
+  speech.pitch = 1
+
+  window.speechSynthesis.speak(speech)
+}
+
+// ================= AUTO SPEAK =================
+function speak(text, lang){
+
+  // 🔥 SAVE FOR RESUME
+  lastSpokenText = text
+  lastSpokenLang = lang
+
+  if(lang === "ml"){
+    speakMalayalam(text)
+  } else {
+    speakEnglish(text)
+  }
+}
+
+// ================= CHAT MESSAGE WITH AVATAR =================
+function addMessage(text, sender){
+
+  const chatBox = document.getElementById("chatBox")
+
+  const row = document.createElement("div")
+  row.className = "chat-row " + (sender==="user" ? "user" : "")
+
+  const avatar = document.createElement("div")
+  avatar.className = "avatar"
+  avatar.innerText = sender==="user" ? "👤" : "🤖"
+
+  const msg = document.createElement("div")
+  msg.className = sender==="user" ? "user-message" : "bot-message"
+  msg.innerText = text
+
+  if(sender==="user"){
+    row.appendChild(msg)
+    row.appendChild(avatar)
+  }else{
+    row.appendChild(avatar)
+    row.appendChild(msg)
+  }
+
+  chatBox.appendChild(row)
+  chatBox.scrollTop = chatBox.scrollHeight
+}
+
+// ================= TYPING ANIMATION =================
+function showTyping(){
+  const chatBox = document.getElementById("chatBox")
+
+  const row = document.createElement("div")
+  row.className = "chat-row"
+  row.id = "typing"
+
+  row.innerHTML = `
+    <div class="avatar">🤖</div>
+    <div class="bot-message typing">Typing...</div>
+  `
+
+  chatBox.appendChild(row)
+  chatBox.scrollTop = chatBox.scrollHeight
+}
+
+function removeTyping(){
+  const t = document.getElementById("typing")
+  if(t) t.remove()
+}
+
+// ================= VIDEO =================
+function addVideo(url){
+  const chatBox = document.getElementById("chatBox")
+
+  const video = document.createElement("div")
+  video.className="video-box"
+
+  video.innerHTML = `
+    <iframe class="w-full h-64 rounded-xl border border-slate-700"
+      src="${url}" allowfullscreen></iframe>
+  `
+
+  chatBox.appendChild(video)
+  chatBox.scrollTop = chatBox.scrollHeight
+}
+
+// ================= MAIN =================
+function sendMessage(){
+
+  const input = document.getElementById("userInput")
+  const message = input.value.trim()
+  if(!message) return
+
+  const selectedLanguage = document.getElementById("languageSelect").value
+
+  addMessage(message, "user")
+  input.value = ""
+
+  showTyping()
+
+  const doubtWords = [
+    "how","why","what","where","when",
+    "which","best","can","should",
+    "എങ്ങനെ","എന്ത്","എന്തുകൊണ്ട്","എവിടെ"
+  ]
+
+  const isDoubt = doubtWords.some(word => message.toLowerCase().includes(word))
+
+  if(isDoubt){
+
+    fetch("/doubt_api", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:message, language:selectedLanguage})
+    })
+    .then(res=>res.json())
+    .then(d=>{
+      removeTyping()
+      addMessage(d.response,"bot")
+      speak(d.response, selectedLanguage)
+    })
+
+  } else {
+
+    fetch("/chatbot_api", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:message, language:selectedLanguage})
+    })
+    .then(res=>res.json())
+    .then(data=>{
+
+      removeTyping()
+
+      if(data.video_url){
+
+        addMessage(data.response,"bot")
+        speak(data.response, selectedLanguage)
+
+        addVideo(data.video_url)
+
+        if(data.steps){
+          const steps = data.steps.map(s=>"• "+s).join("\n")
+
+          const stepText = "📘 " + 
+            (selectedLanguage==="ml" ? "പഠന ഘട്ടങ്ങൾ" : "Learning Steps") +
+            ":\n" + steps
+
+          addMessage(stepText,"bot")
+          speak(stepText, selectedLanguage)
+        }
+
+      } else {
+
+        fetch("/doubt_api", {
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({message:message, language:selectedLanguage})
+        })
+        .then(res=>res.json())
+        .then(d=>{
+          addMessage(d.response,"bot")
+          speak(d.response, selectedLanguage)
+        })
+
+      }
+
+    })
+  }
+}
+
+// ================= ENTER KEY =================
+document.getElementById("userInput")
+  .addEventListener("keypress", function(e){
+    if(e.key === "Enter"){
+      sendMessage()
+    }
+})
+
+// ================= VOICE INPUT =================
+function startVoiceInput(){
+
+  if(!("webkitSpeechRecognition" in window)){
+    alert("Voice not supported")
+    return
+  }
+
+  const recognition = new webkitSpeechRecognition()
+  const selectedLanguage = document.getElementById("languageSelect").value
+
+  recognition.lang = selectedLanguage==="ml" ? "ml-IN" : "en-US"
+  recognition.start()
+
+  recognition.onresult = function(event){
+    const text = event.results[0][0].transcript
+    document.getElementById("userInput").value = text
+    sendMessage()
+  }
+}
+</script>
+
+{% endblock %}

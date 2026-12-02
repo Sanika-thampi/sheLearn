@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-6">Admin Dashboard</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+    <a href="/admin/lessons" class="p-6 bg-primary text-white rounded-lg shadow hover:bg-indigo-600 transition">
+        <h2 class="text-xl font-bold">Manage Lessons</h2>
+    </a>
+
+    <a href="/admin/products" class="p-6 bg-green-500 text-white rounded-lg shadow hover:bg-green-600 transition">
+        <h2 class="text-xl font-bold">Manage Products</h2>
+    </a>
+
+    <a href="/admin/events" class="p-6 bg-yellow-400 text-white rounded-lg shadow hover:bg-yellow-500 transition">
+        <h2 class="text-xl font-bold">Manage Events</h2>
+    </a>
+
+    <a href="/admin/feedback" class="p-6 bg-red-500 text-white rounded-lg shadow hover:bg-red-600 transition">
+        <h2 class="text-xl font-bold">View Feedback</h2>
+    </a>
+    <a href="/admin/users" class="p-6 bg-cyan-500 text-white rounded-lg shadow hover:bg-cyan-600 transition">
+    <h2 class="text-xl font-bold">View Registered Users</h2>
+</a>
+</div>
+{% endblock %}

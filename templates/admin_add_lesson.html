@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Add Lesson{% endblock %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto px-4 py-8">
+
+    <!-- 🔙 Back link -->
+    <a href="/admin/lessons"
+       class="text-sm text-gray-400 hover:text-white">
+        ← Back to Lessons
+    </a>
+
+    <!-- PAGE TITLE -->
+    <h1 class="text-3xl font-bold text-white mt-2 mb-6">
+        ➕ Add New Skill Lesson
+    </h1>
+
+    <!-- ================= ADD LESSON FORM ================= -->
+    <div class="bg-slate-900/70 backdrop-blur-lg border border-slate-700 
+                shadow-2xl rounded-2xl p-6">
+
+        <form method="POST" action="/admin/add-lesson" class="space-y-4">
+
+            <!-- Skill -->
+            <div>
+                <label class="block text-sm text-gray-300 mb-1">Skill Name</label>
+                <input type="text" name="skill"
+                       placeholder="e.g. tailoring, resin art, bag making"
+                       required
+                       class="w-full bg-slate-800 border border-slate-600 text-white p-2 rounded">
+            </div>
+
+            <!-- Language -->
+            <div>
+                <label class="block text-sm text-gray-300 mb-1">Language</label>
+                <select name="language"
+                        required
+                        class="w-full bg-slate-800 border border-slate-600 text-white p-2 rounded">
+                    <option value="">-- Select Language --</option>
+                    <option value="Malayalam">Malayalam</option>
+                    <option value="English">English</option>
+                </select>
+            </div>
+
+            <!-- Intro -->
+            <div>
+                <label class="block text-sm text-gray-300 mb-1">Intro (Bot Reply)</label>
+                <textarea name="intro"
+                          required
+                          placeholder="Example: തയ്യൽ പഠിക്കാൻ താഴെ നൽകിയിരിക്കുന്ന വീഡിയോ കാണുക."
+                          class="w-full bg-slate-800 border border-slate-600 text-white p-2 rounded"></textarea>
+            </div>
+
+            <!-- Video -->
+            <div>
+                <label class="block text-sm text-gray-300 mb-1">
+                    YouTube Embed URL
+                </label>
+                <input type="text" name="video_url"
+                       placeholder="https://www.youtube.com/embed/VIDEO_ID"
+                       class="w-full bg-slate-800 border border-slate-600 text-white p-2 rounded">
+
+                <p class="text-xs text-gray-400 mt-1">
+                    ⚠ Only embed links allowed (NOT watch?v=)
+                </p>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex gap-3 pt-2">
+                <button type="submit"
+                        class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-xl">
+                    ➕ Save Lesson
+                </button>
+
+                <a href="/admin/lessons"
+                   class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded-xl">
+                   Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

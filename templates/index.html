@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SheLearn</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+
+    <style>
+        body {
+            transition: background 0.5s, color 0.5s;
+        }
+
+        /* 🔥 LOGO ANIMATION */
+        .logo-animate {
+            animation: logoFade 1s ease forwards, glow 2s infinite alternate;
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        @keyframes logoFade {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #ec4899; }
+            to { text-shadow: 0 0 20px #ec4899, 0 0 30px #db2777; }
+        }
+
+        /* ✍️ TYPING EFFECT */
+        .typing {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid #ec4899;
+            width: 0;
+            animation: typing 4s steps(60, end) forwards, blink 1s infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent }
+        }
+
+        /* ✨ GLIDE LEFT */
+        .glide-left {
+            animation: glideLeft 1.2s ease forwards;
+            opacity: 0;
+            transform: translateX(-60px);
+        }
+
+        @keyframes glideLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ✨ GLIDE RIGHT */
+        .glide-right {
+            animation: glideRight 1.2s ease forwards;
+            opacity: 0;
+            transform: translateX(60px);
+        }
+
+        @keyframes glideRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* 🌈 MOVING GRADIENT GLOW */
+        .glow-animate {
+            background: linear-gradient(270deg, #ec4899, #a855f7, #6366f1, #ec4899);
+            background-size: 600% 600%;
+            animation: gradientMove 8s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-white">
+
+    <!-- 🔥 NAVBAR -->
+    <header class="bg-black text-white px-8 py-4 flex justify-between items-center shadow-lg">
+
+        <!-- LOGO -->
+        <h1 class="text-2xl font-bold text-pink-400 logo-animate">
+            SheLearn
+        </h1>
+
+        <div class="flex gap-6 items-center font-medium">
+            <a href="/user/login" class="hover:text-green-400 transition">User</a>
+            <a href="/admin/login" class="hover:text-yellow-400 transition">Admin</a>
+
+            <!-- 🌙 DARK MODE BUTTON -->
+            <button onclick="toggleDark()"
+                class="ml-3 px-3 py-1 rounded-full bg-gray-800 hover:bg-gray-700 transition">
+                🌙
+            </button>
+        </div>
+    </header>
+
+    <!-- 🌟 HERO SECTION -->
+    <section class="flex items-center justify-between px-12 mt-32">
+
+        <!-- LEFT TEXT -->
+        <div class="max-w-xl glide-left">
+
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6">
+                Empower Your Future with 
+                <span class="text-pink-500">SheLearn</span>
+            </h2>
+
+            <p class="text-lg text-gray-600 dark:text-gray-300 mb-8">
+                <span class="typing inline-block max-w-full">
+                    Learn new skills, join events, sell your creations, and build your future — all in one place.
+                </span>
+            </p>
+
+            <!-- REGISTER BUTTON -->
+            <a href="/user/register"
+               class="inline-block bg-pink-500 text-white px-6 py-3 rounded-lg shadow-lg hover:bg-pink-600 transition transform hover:scale-105">
+                Register Now
+            </a>
+        </div>
+
+        <!-- RIGHT SIDE GLOWING ANIMATED BOX -->
+        <div class="w-1/2 h-96 rounded-3xl opacity-40 blur-3xl glide-right glow-animate hidden md:block">
+        </div>
+
+    </section>
+
+    <!-- 🌙 DARK MODE SCRIPT -->
+    <script>
+        function toggleDark() {
+            document.documentElement.classList.toggle("dark");
+
+            if (document.documentElement.classList.contains("dark")) {
+                localStorage.setItem("theme", "dark");
+            } else {
+                localStorage.setItem("theme", "light");
+            }
+        }
+
+        // Load saved theme
+        if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark");
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Admin - Doubts{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-6">Manage Doubts</h1>
+
+<form method="POST" class="mb-6 p-4 bg-white rounded shadow space-y-4">
+    <select name="lesson_id" class="w-full border p-2 rounded" required>
+        <option value="">Select Lesson</option>
+        {% for lesson in lessons %}
+        <option value="{{ lesson.id }}">{{ lesson.skill_name }}</option>
+        {% endfor %}
+    </select>
+    <input type="text" name="question" placeholder="Question" class="w-full border p-2 rounded" required>
+    <textarea name="answer" placeholder="Answer" class="w-full border p-2 rounded" required></textarea>
+    <button type="submit" class="bg-secondary text-white px-4 py-2 rounded hover:bg-purple-600">Add Doubt</button>
+</form>
+
+<table class="w-full bg-white rounded shadow overflow-hidden">
+    <thead class="bg-gray-200">
+        <tr>
+            <th class="p-2">ID</th>
+            <th class="p-2">Lesson</th>
+            <th class="p-2">Question</th>
+            <th class="p-2">Answer</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for doubt in doubts %}
+        <tr class="border-t">
+            <td class="p-2">{{ doubt.id }}</td>
+            <td class="p-2">{{ doubt.skill_name }}</td>
+            <td class="p-2">{{ doubt.question }}</td>
+            <td class="p-2">{{ doubt.answer }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}SheLearn Women Platform{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ✅ Google Translate Performance -->
+    <link rel="preconnect" href="https://translate.googleapis.com">
+    <link rel="dns-prefetch" href="https://translate.googleapis.com">
+    <link rel="preconnect" href="https://translate.google.com">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#6366f1",
+                        secondary: "#8b5cf6",
+                        accent: "#22d3ee",
+                        darkbg: "#0f172a",
+                        card: "#1e293b"
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at top left, #1e1b4b, #0f172a 60%);
+            transition: opacity 0.3s ease;
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        input, select, textarea {
+            background: #0f172a !important;
+            border: 1px solid #334155 !important;
+            color: #e2e8f0 !important;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #94a3b8 !important;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #6366f1 !important;
+            box-shadow: 0 0 0 2px rgba(99,102,241,0.4);
+            outline: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(15px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        /* Buttons */
+        .lang-btn.active {
+            background-color: #6366f1;
+            color: white;
+        }
+
+        /* ✅ Hide Google UI */
+        .goog-te-banner-frame,
+        .goog-te-gadget,
+        .goog-te-combo,
+        .skiptranslate {
+            display: none !important;
+        }
+
+        body {
+            top: 0 !important;
+        }
+    </style>
+
+    <!-- Google Translate -->
+    <script>
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'ml',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+
+        function translatePage(langCode) {
+
+            if (langCode === 'ml') {
+                document.cookie = "googtrans=/en/ml;path=/";
+            } else {
+                document.cookie = "googtrans=/en/en;path=/";
+            }
+
+            // Smooth reload (NO logout, NO redirect)
+            document.body.style.opacity = "0.5";
+            setTimeout(() => {
+                location.reload();
+            }, 300);
+
+            // Button UI
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + langCode).classList.add('active');
+        }
+    </script>
+
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</head>
+
+<body class="text-gray-200 flex flex-col min-h-screen">
+
+<!-- NAVBAR -->
+<header class="bg-[#0f172a]/80 backdrop-blur-lg border-b border-gray-800 sticky top-0 z-50">
+    <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+
+        <div class="flex items-center gap-3">
+            <div class="bg-gradient-to-r from-primary to-secondary p-2 rounded-lg shadow-md">
+                <i class="fa-solid fa-female text-white"></i>
+            </div>
+            <span class="text-xl font-bold text-white">SheLearn</span>
+        </div>
+
+        <div class="flex gap-6 items-center text-sm font-medium">
+
+            <!-- Language toggle -->
+            <div id="google_translate_element" class="hidden"></div>
+
+            <button id="btn-en"
+                class="lang-btn px-3 py-1 border rounded-lg hover:bg-gray-700 active"
+                onclick="translatePage('en')">En</button>
+
+            <button id="btn-ml"
+                class="lang-btn px-3 py-1 border rounded-lg hover:bg-gray-700"
+                onclick="translatePage('ml')">മല</button>
+
+            {% if session.get("role") == "admin" %}
+            <a href="{{ url_for('admin_dashboard') }}" class="hover:text-accent transition">Dashboard</a>
+            <a href="{{ url_for('logout') }}" class="bg-red-600 px-4 py-2 rounded-lg hover:bg-red-700 transition">
+                Admin Logout
+            </a>
+
+            {% elif session.get("role") == "user" %}
+            <a href="{{ url_for('user_home') }}" class="hover:text-accent transition">Home</a>
+            <a href="{{ url_for('chatbot') }}" class="hover:text-accent transition">AI Chatbot</a>
+            <a href="{{ url_for('product') }}" class="hover:text-accent transition">Product</a>
+            <a href="{{ url_for('events') }}" class="hover:text-accent transition">Events</a>
+            <a href="{{ url_for('feedback') }}" class="hover:text-accent transition">Feedback</a>
+
+            <span class="text-gray-400">Hi, {{ session["user"] }}</span>
+
+            <a href="{{ url_for('logout') }}" class="bg-red-600 px-4 py-2 rounded-lg hover:bg-red-700 transition">
+                Logout
+            </a>
+
+            {% else %}
+            <a href="{{ url_for('admin_login') }}"
+               class="bg-gray-700 px-4 py-2 rounded-lg hover:bg-gray-800 transition">
+                Admin
+            </a>
+            {% endif %}
+        </div>
+    </nav>
+</header>
+
+<!-- CONTENT -->
+<main class="flex-grow container mx-auto px-6 py-10 fade-in">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-[#0f172a] border-t border-gray-800 text-gray-400 py-6 text-center">
+    © 2026 SheLearn Women Platform
+</footer>
+
+</body>
+</html>

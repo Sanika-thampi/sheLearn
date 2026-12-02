@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% block title %}Events | SheLearn{% endblock %}
+
+{% block content %}
+
+<section class="max-w-5xl mx-auto px-6 py-10 space-y-8">
+
+    <!-- ================= MELA GUIDE ================= -->
+    <div class="bg-gradient-to-r from-indigo-900/40 to-purple-900/40
+                border border-indigo-700 rounded-2xl p-6 flex flex-col md:flex-row
+                items-center gap-6 shadow-lg">
+
+        <div class="w-full md:w-64 flex justify-center">
+            <img src="{{ url_for('static', filename='images/mela_poster.jpg') }}"
+                 class="rounded-xl border border-slate-700 w-56 md:w-64">
+        </div>
+
+        <div class="flex-1 text-center md:text-left space-y-3">
+            <h3 class="text-2xl font-bold text-white">
+                🎪 Mela Participation Guide
+            </h3>
+
+            <p class="text-gray-300 text-sm">
+                Learn how to register, submit your products, and succeed in SheLearn Melas.
+            </p>
+
+            <ul class="text-gray-400 text-sm space-y-1">
+                <li>✔ Register before deadline</li>
+                <li>✔ Submit quality products</li>
+                <li>✔ Price wisely</li>
+                <li>✔ Engage customers</li>
+            </ul>
+
+            <a href="{{ url_for('static', filename='mela_instructions.pdf') }}"
+               class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-lg inline-block mt-2">
+               📄 Download Guide
+            </a>
+        </div>
+    </div>
+
+    <!-- ================= RECOMMENDED ================= -->
+    {% if recommended_events %}
+    <div>
+        <h2 class="text-xl font-bold text-white mb-4">⭐ Recommended for You</h2>
+
+        {% for event in recommended_events %}
+        <div class="bg-slate-900 border border-indigo-500 rounded-xl p-6 shadow-md
+                    flex flex-col md:flex-row md:justify-between md:items-center gap-6 mb-4">
+
+            <!-- LEFT -->
+            <div class="space-y-2">
+
+                {% if event.skill %}
+                <span class="bg-blue-600 text-white px-2 py-1 rounded text-xs">
+                    {{ event.skill }}
+                </span>
+                {% endif %}
+
+                <h2 class="text-xl text-white font-semibold">{{ event.name }}</h2>
+
+                <div class="text-gray-400 text-sm space-y-1">
+                    <p>📍 {{ event.location }}</p>
+                    <p>📅 Event: {{ event.date }}</p>
+
+                    {% if event.registration_start and event.registration_end %}
+                    <p class="text-indigo-400">
+                        📝 {{ event.registration_start }} → {{ event.registration_end }}
+                    </p>
+                    {% endif %}
+                </div>
+
+                <p class="{{ event.reg_class }} font-semibold">
+                    {{ event.reg_status }}
+                </p>
+
+                {% if event.days_left is not none and event.reg_status not in ['Closed','Not Started'] %}
+                <p class="text-pink-400 text-sm">
+                    ⏳ {{ event.days_left }} day(s) left
+                </p>
+                {% endif %}
+
+            </div>
+
+            <!-- RIGHT BUTTONS -->
+            <div class="flex gap-3 flex-col md:flex-row">
+
+                {% if event.id in user_regs %}
+
+                    <span class="text-yellow-400 font-semibold">Already Registered</span>
+
+                    {% if event.id in submitted_events %}
+                        <button class="bg-green-600 px-5 py-2 rounded text-white cursor-not-allowed">
+                            ✅ Product Submitted
+                        </button>
+
+                    {% elif event.reg_status in ['Open','Closing Soon','Last Day'] %}
+                        <a href="{{ url_for('product_submit', event_id=event.id) }}"
+                           class="bg-emerald-500 hover:bg-emerald-600 px-5 py-2 rounded text-white text-center">
+                           Submit Product
+                        </a>
+
+                    {% else %}
+                        <button class="bg-gray-700 px-5 py-2 rounded text-white cursor-not-allowed">
+                            Submission Closed
+                        </button>
+                    {% endif %}
+
+                {% elif event.reg_status in ['Open','Closing Soon','Last Day'] %}
+
+                    <a href="{{ url_for('event_register', event_id=event.id) }}"
+                       class="bg-indigo-600 hover:bg-indigo-700 px-5 py-2 rounded text-white text-center">
+                        Register
+                    </a>
+
+                {% else %}
+
+                    <button class="bg-gray-700 px-5 py-2 rounded text-white cursor-not-allowed">
+                        Registration Closed
+                    </button>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- ================= ALL EVENTS ================= -->
+    <div>
+        <h2 class="text-xl font-bold text-white mb-4">📅 All Events</h2>
+
+        {% for event in other_events %}
+        <div class="bg-slate-900 border border-slate-700 rounded-xl p-6 shadow-md
+                    flex flex-col md:flex-row md:justify-between md:items-center gap-6 mb-4">
+
+            <div class="space-y-2">
+
+                <h2 class="text-xl text-white font-semibold">{{ event.name }}</h2>
+
+                <div class="text-gray-400 text-sm space-y-1">
+                    <p>📍 {{ event.location }}</p>
+                    <p>📅 Event: {{ event.date }}</p>
+
+                    {% if event.registration_start and event.registration_end %}
+                    <p class="text-indigo-400">
+                        📝 {{ event.registration_start }} → {{ event.registration_end }}
+                    </p>
+                    {% endif %}
+                </div>
+
+                <p class="{{ event.reg_class }} font-semibold">
+                    {{ event.reg_status }}
+                </p>
+
+                {% if event.days_left is not none and event.reg_status not in ['Closed','Not Started'] %}
+                <p class="text-pink-400 text-sm">
+                    ⏳ {{ event.days_left }} day(s) left
+                </p>
+                {% endif %}
+
+            </div>
+
+            <div class="flex gap-3 flex-col md:flex-row">
+
+                {% if event.id in user_regs %}
+
+                    <span class="text-yellow-400 font-semibold">Already Registered</span>
+
+                    {% if event.id in submitted_events %}
+                        <button class="bg-green-600 px-5 py-2 rounded text-white cursor-not-allowed">
+                            ✅ Product Submitted
+                        </button>
+
+                    {% elif event.reg_status in ['Open','Closing Soon','Last Day'] %}
+                        <a href="{{ url_for('product_submit', event_id=event.id) }}"
+                           class="bg-emerald-500 hover:bg-emerald-600 px-5 py-2 rounded text-white text-center">
+                           Submit Product
+                        </a>
+
+                    {% else %}
+                        <button class="bg-gray-700 px-5 py-2 rounded text-white cursor-not-allowed">
+                            Submission Closed
+                        </button>
+                    {% endif %}
+
+                {% elif event.reg_status in ['Open','Closing Soon','Last Day'] %}
+
+                    <a href="{{ url_for('event_register', event_id=event.id) }}"
+                       class="bg-indigo-600 hover:bg-indigo-700 px-5 py-2 rounded text-white text-center">
+                        Register
+                    </a>
+
+                {% else %}
+
+                    <button class="bg-gray-700 px-5 py-2 rounded text-white cursor-not-allowed">
+                        Registration Closed
+                    </button>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+</section>
+
+{% endblock %}

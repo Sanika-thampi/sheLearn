@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Add Event{% endblock %}
+
+{% block content %}
+<section class="max-w-3xl mx-auto px-6 py-10 text-slate-200">
+    <div class="bg-slate-900 border border-slate-700 shadow-lg rounded-xl p-8">
+        <h2 class="text-2xl font-bold text-white mb-6">Add New Event</h2>
+
+        <form method="POST" action="{{ url_for('add_event') }}" class="space-y-5">
+
+            <!-- Name -->
+            <div>
+                <label class="block text-slate-300 mb-1">Event Name</label>
+                <input type="text" name="name" required
+                       class="w-full bg-slate-800 border border-slate-600 p-3 rounded-lg focus:ring-2 focus:ring-indigo-500">
+            </div>
+
+            <!-- Event Date -->
+            <div>
+                <label class="block text-slate-300 mb-1">Event Date</label>
+                <input type="date" name="date" required
+                       class="w-full bg-slate-800 border border-slate-600 p-3 rounded-lg focus:ring-2 focus:ring-indigo-500">
+            </div>
+
+            <!-- Location -->
+            <div>
+                <label class="block text-slate-300 mb-1">Location</label>
+                <input type="text" name="location" required
+                       class="w-full bg-slate-800 border border-slate-600 p-3 rounded-lg focus:ring-2 focus:ring-indigo-500">
+            </div>
+
+            <!-- Skill Category -->
+            <div>
+                <label class="block text-slate-300 mb-1">Skill Category</label>
+                <select name="skill"
+                        class="w-full bg-slate-800 border border-slate-600 p-3 rounded-lg text-white focus:ring-2 focus:ring-indigo-500">
+                    <option value="">🌍 Open to All (Common Event)</option>
+                    <option value="tailoring">🧵 Tailoring</option>
+                    <option value="resin">🎨 Resin Art</option>
+                    <option value="craft">✂️ Craft</option>
+                    <option value="baking">🍰 Baking</option>
+                </select>
+            </div>
+
+            <!-- Description -->
+            <div>
+                <label class="block text-slate-300 mb-1">Description</label>
+                <textarea name="description" rows="4" required
+                          class="w-full bg-slate-800 border border-slate-600 p-3 rounded-lg focus:ring-2 focus:ring-indigo-500"></textarea>
+            </div>
+
+            <!-- Registration Start & End -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-slate-300 mb-1">Registration Start</label>
+                    <input type="date" name="registration_start" required
+                           class="w-full bg-slate-800 border border-slate-600 p-3 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-slate-300 mb-1">Registration End</label>
+                    <input type="date" name="registration_end" required
+                           class="w-full bg-slate-800 border border-slate-600 p-3 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex gap-4 pt-2">
+                <button type="submit"
+                        class="bg-indigo-600 hover:bg-indigo-700 px-6 py-2 rounded-lg text-white font-semibold transition">
+                    Add Event
+                </button>
+
+                <a href="{{ url_for('admin_events') }}"
+                   class="bg-slate-700 hover:bg-slate-600 px-6 py-2 rounded-lg text-white transition">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+</section>
+{% endblock %}

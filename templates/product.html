@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block title %}
+Product Creation | SheLearn
+{% endblock %}
+
+{% block content %}
+<section class="max-w-7xl mx-auto px-6 py-10 text-gray-200">
+
+  <!-- HEADER -->
+  <div class="mb-8">
+    <h2 class="text-3xl font-bold text-white mb-2">
+      Product Creation Guidance
+    </h2>
+    <p class="text-gray-400">
+      Learn product creation through Malayalam video tutorials
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+    <!-- LEFT PANEL -->
+    <div class="lg:col-span-2">
+
+      <div class="bg-slate-900 border border-slate-700 rounded-xl shadow-lg p-6 mb-6">
+
+        <!-- HEADER -->
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-xl font-bold text-white">Create a New Product</h3>
+          <button onclick="window.print()" class="bg-slate-800 px-4 py-2 rounded-lg text-gray-300 hover:bg-slate-700">
+            Print
+          </button>
+        </div>
+
+        <!-- INPUT -->
+        <div class="mb-6">
+          <label class="font-medium mb-2 block text-gray-300">
+            നിങ്ങൾ എന്താണ് ഉണ്ടാക്കാൻ ആഗ്രഹിക്കുന്നത്?
+          </label>
+
+          <div class="flex gap-2">
+            <input
+              id="userInput"
+              class="w-full bg-slate-800 border border-slate-600 text-white rounded-lg px-3 py-2"
+              placeholder="ഉദാ: ബാഗ്, കീചെയിൻ, സ്വെറ്റർ, ഫ്രോക്ക്"
+            />
+            <button onclick="handleUserRequest()"
+              class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg">
+              കാണിക്കുക
+            </button>
+          </div>
+        </div>
+
+        <!-- CATEGORY BUTTONS -->
+        <div class="mb-6">
+          <label class="font-medium mb-3 block text-gray-300">ഉൽപ്പന്ന വിഭാഗം തിരഞ്ഞെടുക്കുക</label>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <button class="type-btn" data-category="Garments">Garments</button>
+            <button class="type-btn" data-category="Bags">Bags</button>
+            <button class="type-btn" data-category="ResinArt">Resin Art</button>
+            <button class="type-btn" data-category="Crochet">Crochet</button>
+          </div>
+        </div>
+
+        <!-- VIDEO OUTPUT -->
+        <div id="videoContainer" class="bg-slate-800 rounded-lg p-4 text-gray-400">
+          വീഡിയോ കാണാൻ തിരയുക
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="bg-slate-900 border border-slate-700 rounded-xl shadow-lg p-6">
+
+      <!-- 🔥 NEW FEATURE -->
+      <h3 class="text-xl font-bold mb-4 text-white">⏱️ സമയം കണക്കാക്കൽ (Time Estimator)</h3>
+
+      <label class="block mb-2 text-gray-300">Product</label>
+      <select id="timeProduct" class="input">
+        <option value="">Select</option>
+        <option value="keychain">Keychain</option>
+        <option value="bag">Bag</option>
+        <option value="sweater">Sweater</option>
+        <option value="frock">Frock</option>
+      </select>
+
+      <label class="block mb-2 text-gray-300">Quantity</label>
+      <input id="timeQty" type="number" class="input" placeholder="e.g. 5">
+
+      <button onclick="estimateTime()" class="btn-primary w-full mt-3">
+        Estimate Time
+      </button>
+
+      <div id="timeResult" class="hidden mt-4 bg-slate-800 p-4 rounded-lg text-gray-300">
+        ⏱️ നിങ്ങൾക്ക് ഇത് പൂർത്തിയാക്കാൻ <span id="timeOutput"></span> മണിക്കൂർ വേണ്ടിവരും
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+.type-btn{background:#1e293b;padding:1rem;border-radius:.75rem;text-align:center;color:#cbd5f5;}
+.type-btn.active{background:#4f46e5;color:white;}
+.input{width:100%;background:#1e293b;margin-bottom:10px;padding:8px;border-radius:6px;}
+.btn-primary{background:#4f46e5;color:white;padding:10px;border-radius:6px;}
+</style>
+
+<script>
+
+/* ===============================
+   📚 VIDEO DATA
+================================ */
+const tutorials = {
+
+  Garments: [
+    {
+      keywords: ["ബേബി ഫ്രോക്ക്","ഫ്രോക്ക്","ഡ്രസ്","baby frock","dress"],
+      title: "ബേബി ഫ്രോക്ക്",
+      url: "https://www.youtube.com/embed/VOBhx7ZaB18"
+    }
+  ],
+
+  Bags: [
+    {
+      keywords: ["ബാഗ്","ഹാൻഡ് ബാഗ്","bag","handbag","പേഴ്സ്"],
+      title: "ഹാൻഡ് ബാഗ്",
+      url: "https://www.youtube.com/embed/qvIyueqiPC4"
+    }
+  ],
+
+  ResinArt: [
+    {
+      keywords: ["ക്ലോക്ക്","റെസിന് ക്ലോക്ക്","clock","resin clock"],
+      title: "റെസിന് ക്ലോക്ക്",
+      url: "https://www.youtube.com/embed/a9SrhQsxJ1g"
+    }
+  ],
+
+  Crochet: [
+    {
+      keywords: ["കീചെയിൻ","keychain","കീ ചെയിൻ"],
+      title: "ക്രോശെ കീചെയിൻ",
+      url: "https://www.youtube.com/embed/ZXv6-KiV-NA"
+    },
+    {
+      keywords: ["സ്വെറ്റർ","sweater","top"],
+      title: "ക്രോശെ സ്വെറ്റർ",
+      url: "https://www.youtube.com/embed/avUGSL_0z-E"
+    }
+  ]
+};
+
+/* ===============================
+   🚀 REDIRECT TO CHATBOT
+================================ */
+async function goToChatbot(product, category){
+  await fetch("/set_product", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({product, category})
+  });
+  window.location.href="/chatbot";
+}
+
+/* ===============================
+   🔍 SEARCH FUNCTION
+================================ */
+function handleUserRequest(){
+  const text=document.getElementById("userInput").value.toLowerCase();
+  const container=document.getElementById("videoContainer");
+
+  container.innerHTML="";
+
+  for(const category in tutorials){
+    for(const video of tutorials[category]){
+      if(video.keywords.some(k=>text.includes(k))){
+
+        container.innerHTML=`
+          <div class="bg-white p-4 rounded-lg">
+            <p class="font-semibold">${video.title}</p>
+
+            <iframe width="100%" height="300"
+              src="${video.url}" allowfullscreen></iframe>
+
+            <button onclick="goToChatbot('${video.title}','${category}')"
+              class="mt-3 w-full bg-green-600 text-white py-2 rounded">
+              സംശയം ചോദിക്കൂ
+            </button>
+          </div>
+        `;
+        return;
+      }
+    }
+  }
+
+  container.innerHTML="<p>❌ കണ്ടെത്തിയില്ല. വീണ്ടും ശ്രമിക്കുക.</p>";
+}
+
+/* ===============================
+   ⏱️ TIME ESTIMATOR
+================================ */
+function estimateTime(){
+
+  const product=document.getElementById("timeProduct").value;
+  const qty=+document.getElementById("timeQty").value;
+
+  if(!product || !qty){
+    alert("ദയവായി വിവരങ്ങൾ നൽകുക");
+    return;
+  }
+
+  // average time per item (hours)
+  const timeData={
+    keychain:0.5,
+    bag:2,
+    sweater:5,
+    frock:3
+  };
+
+  const totalTime = timeData[product] * qty;
+
+  document.getElementById("timeOutput").innerText = totalTime;
+  document.getElementById("timeResult").classList.remove("hidden");
+}
+
+</script>
+
+{% endblock %}

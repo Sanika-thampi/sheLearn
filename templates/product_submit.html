@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Submit Product{% endblock %}
+
+{% block content %}
+
+<section class="max-w-xl mx-auto px-6 py-12">
+
+<div class="bg-slate-900/70 backdrop-blur-lg border border-slate-700 
+            shadow-2xl rounded-2xl p-8">
+
+    <div class="mb-6 text-center">
+        <h2 class="text-3xl font-bold text-white mb-2">
+            Submit Product for {{ event.name }}
+        </h2>
+
+        <p class="text-gray-400">
+            📍 {{ event.location }} | 📅 {{ event.date }}
+        </p>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data" class="space-y-4">
+
+        <div>
+            <label class="text-gray-300 block mb-1">Your Email</label>
+            <input type="email" name="user_email" required
+                class="w-full bg-slate-800 border border-slate-600 text-white 
+                       rounded-lg px-4 py-3">
+        </div>
+
+        <div>
+            <label class="text-gray-300 block mb-1">Product Name</label>
+            <input type="text" name="product_name" required
+                class="w-full bg-slate-800 border border-slate-600 text-white 
+                       rounded-lg px-4 py-3">
+        </div>
+
+        <div>
+            <label class="text-gray-300 block mb-1">Category</label>
+            <input type="text" name="category" required
+                class="w-full bg-slate-800 border border-slate-600 text-white 
+                       rounded-lg px-4 py-3">
+        </div>
+
+        <div>
+            <label class="text-gray-300 block mb-1">Price</label>
+            <input type="number" name="price" required
+                class="w-full bg-slate-800 border border-slate-600 text-white 
+                       rounded-lg px-4 py-3">
+        </div>
+
+        <div>
+            <label class="text-gray-300 block mb-1">Product Image</label>
+            <input type="file" name="image" class="text-gray-300">
+        </div>
+
+        <button type="submit"
+            class="w-full bg-emerald-500 hover:bg-emerald-600
+                   text-white font-semibold py-3 rounded-lg">
+            Submit Product
+        </button>
+
+    </form>
+
+</div>
+
+</section>
+
+{% endblock %}

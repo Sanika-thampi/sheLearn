@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Register - SheLearn</title>
+
+    <style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+
+    /* dark gradient background */
+    background: linear-gradient(135deg, #0f172a, #1e293b, #020617);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+/* card container */
+.register-card {
+    background: rgba(30, 41, 59, 0.85); /* dark glass */
+    backdrop-filter: blur(12px);
+    border-radius: 15px;
+    padding: 35px;
+    width: 380px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.5);
+    text-align: center;
+    color: white;
+
+    /* entrance animation */
+    transform: translateY(-50px);
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards;
+}
+
+/* fade in from top */
+@keyframes fadeInUp {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* title */
+.register-card h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    animation: fadeInText 1s ease forwards;
+}
+
+/* input fields */
+.register-card input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: #020617;
+    color: white;
+
+    transition: 0.3s;
+}
+
+.register-card input:focus {
+    box-shadow: 0 0 10px #38bdf8;
+    border: 1px solid #38bdf8;
+}
+
+/* button */
+.register-card button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #22c55e;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-card button:hover {
+    background: #16a34a;
+    transform: scale(1.05);
+}
+
+/* links */
+.register-card a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.register-card a:hover {
+    text-decoration: underline;
+    color: #60a5fa;
+}
+
+/* subtle text fade-in */
+@keyframes fadeInText {
+    from {opacity: 0; transform: translateY(-10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* animate input fields */
+.register-card input {
+    animation: fadeInInputs 1s ease forwards;
+}
+
+@keyframes fadeInInputs {
+    0% {opacity: 0; transform: translateX(-20px);}
+    100% {opacity: 1; transform: translateX(0);}
+}
+
+/* stagger inputs */
+.register-card input:nth-child(1) { animation-delay: 0.3s; }
+.register-card input:nth-child(2) { animation-delay: 0.5s; }
+.register-card input:nth-child(3) { animation-delay: 0.7s; }
+.register-card input:nth-child(4) { animation-delay: 0.9s; }
+
+</style>
+</head>
+
+<body>
+
+<div class="register-card">
+    <h2>📝 Create User Account</h2>
+
+    <form method="POST">
+        <input type="text" name="first_name" placeholder="First Name" required>
+        <input type="text" name="last_name" placeholder="Last Name" required>
+        <input type="text" name="email" placeholder="Email or Username" required>
+        <input type="password" name="password" placeholder="Create Password" required>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>Already have an account? <a href="/user/login">Login</a></p>
+    <p><a href="/">← Back to role selection</a></p>
+</div>
+
+</body>
+</html>

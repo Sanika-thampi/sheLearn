@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | SheLearn{% endblock %}
+
+{% block content %}
+
+<div class="container mx-auto px-4 py-10 max-w-5xl">
+
+    <h2 class="text-3xl font-bold text-dark mb-6 text-center">
+        Admin Dashboard – Manage Events
+    </h2>
+
+    <p class="text-gray-600 text-center mb-10">
+        Admin can add and manage Kudumbasree events, exhibitions, and skill fairs.
+    </p>
+
+    <!-- ================= ADD EVENT FORM ================= -->
+    <div class="bg-white shadow-lg rounded-xl p-8 mb-12">
+
+        <h3 class="text-xl font-bold mb-6 text-dark">
+            Add New Event
+        </h3>
+
+        <form method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Event Name -->
+            <div>
+                <label class="block font-medium mb-2">Event Name</label>
+                <input type="text"
+                       name="name"
+                       required
+                       placeholder="Eg: Kudumbasree Mela"
+                       class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-primary">
+            </div>
+
+            <!-- Event Date -->
+            <div>
+                <label class="block font-medium mb-2">Date</label>
+                <input type="date"
+                       name="date"
+                       required
+                       class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-primary">
+            </div>
+
+            <!-- Location -->
+            <div>
+                <label class="block font-medium mb-2">Location</label>
+                <input type="text"
+                       name="location"
+                       required
+                       placeholder="Eg: Kochi"
+                       class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-primary">
+            </div>
+
+            <!-- Description -->
+            <div class="md:col-span-2">
+                <label class="block font-medium mb-2">Description</label>
+                <textarea name="description"
+                          required
+                          rows="4"
+                          placeholder="Brief description about the event"
+                          class="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+            </div>
+
+            <!-- Submit -->
+            <div class="md:col-span-2 text-center">
+                <button type="submit"
+                        class="bg-primary text-white px-8 py-3 rounded-lg font-medium
+                               hover:bg-indigo-600 transition">
+                    Add Event
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- ================= EVENT LIST ================= -->
+    <div class="bg-white shadow-lg rounded-xl p-8">
+
+        <h3 class="text-xl font-bold mb-6 text-dark">
+            Existing Events
+        </h3>
+
+        {% if events|length == 0 %}
+            <p class="text-gray-500">
+                No events added yet.
+            </p>
+        {% else %}
+
+        <div class="overflow-x-auto">
+            <table class="w-full border-collapse">
+
+                <thead>
+                    <tr class="bg-gray-100 text-left">
+                        <th class="p-3 border">Name</th>
+                        <th class="p-3 border">Date</th>
+                        <th class="p-3 border">Location</th>
+                        <th class="p-3 border">Description</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for event in events %}
+                    <tr class="hover:bg-gray-50">
+                        <td class="p-3 border">{{ event["name"] }}</td>
+                        <td class="p-3 border">{{ event["date"] }}</td>
+                        <td class="p-3 border">{{ event["location"] }}</td>
+                        <td class="p-3 border">{{ event["description"] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Admin - Lessons{% endblock %}
+
+{% block content %}
+
+<div class="max-w-6xl mx-auto px-4 py-8">
+
+    <!-- PAGE TITLE -->
+    <h1 class="text-3xl font-bold text-white mb-4">
+        📚 Manage Skill Lessons
+    </h1>
+
+    <!-- ADD LESSON BUTTON -->
+    <a href="/admin/add-lesson"
+       class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-xl inline-block mb-6">
+       ➕ Add Lesson
+    </a>
+
+    <!-- ================= LESSON LIST ================= -->
+    <div class="bg-slate-900/70 backdrop-blur-lg border border-slate-700 
+                shadow-2xl rounded-2xl overflow-hidden">
+
+        <table class="w-full text-sm text-left text-gray-300">
+            <thead class="bg-slate-800 text-gray-200">
+                <tr>
+                    <th class="p-3">ID</th>
+                    <th class="p-3">Skill</th>
+                    <th class="p-3">Language</th>
+                    <th class="p-3">Intro</th>
+                    <th class="p-3">Video</th>
+                    <th class="p-3">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for lesson in lessons %}
+                <tr class="border-t border-slate-700 hover:bg-slate-800/40">
+
+                    <td class="p-3">{{ lesson.id }}</td>
+
+                    <td class="p-3 font-semibold text-white">
+                        {{ lesson.skill_name }}
+                    </td>
+
+                    <td class="p-3">
+                        {{ lesson.language }}
+                    </td>
+
+                    <td class="p-3 max-w-xs truncate">
+                        {{ lesson.intro }}
+                    </td>
+
+                    <!-- VIDEO PREVIEW -->
+                    <td class="p-3">
+                        {% if lesson.video_url %}
+                            <iframe width="220" height="130"
+                                    src="{{ lesson.video_url }}"
+                                    frameborder="0"
+                                    allowfullscreen
+                                    class="rounded border border-slate-600">
+                            </iframe>
+                        {% else %}
+                            <span class="text-gray-500">No video</span>
+                        {% endif %}
+                    </td>
+
+                    <!-- DELETE BUTTON -->
+                    <td class="p-3">
+                        <a href="/admin/lessons/delete/{{ lesson.id }}"
+                           class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded">
+                           Delete
+                        </a>
+                    </td>
+
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="p-6 text-center text-gray-400">
+                        No lessons added yet
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
